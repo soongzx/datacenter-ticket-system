@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Ticket {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  status      TicketStatus @default(PENDING)
+  priority    Priority @default(MEDIUM)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("tickets")
+}
+
+enum TicketStatus {
+  PENDING     // 待处理
+  IN_PROGRESS // 处理中
+  COMPLETED   // 已完成
+}
+
+enum Priority {
+  LOW      // 低
+  MEDIUM   // 中
+  HIGH     // 高
+}
